@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ollama Chatbot</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h2>Ollama Chat</h2>
+        <button class="btn-icon" id="newChatBtn" title="Nieuw gesprek">+</button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="sidebar-tabs">
+        <button class="tab active" data-tab="history">Geschiedenis</button>
+        <button class="tab" data-tab="game">Spel</button>
+      </div>
+
+      <!-- History Tab -->
+      <div class="tab-content active" id="historyTab">
+        <div id="chatHistory" class="chat-history-list">
+          <p class="empty-hint">Nog geen gesprekken.</p>
+        </div>
+      </div>
+
+      <!-- Game Tab -->
+      <div class="tab-content" id="gameTab">
+        <div class="game-container">
+          <h3>Raad het woord</h3>
+          <p class="game-desc">Vraag de AI om een woord te raden!</p>
+          <div class="game-score">
+            Score: <span id="gameScore">0</span>
+          </div>
+          <div class="game-word-display" id="gameWordDisplay">_ _ _ _ _</div>
+          <div class="game-letters" id="gameLetters"></div>
+          <div class="game-controls">
+            <input type="text" id="gameInput" maxlength="1" placeholder="Letter" />
+            <button class="btn" id="guessBtn">Raad</button>
+            <button class="btn btn-secondary" id="newGameBtn">Nieuw spel</button>
+          </div>
+          <div id="gameMessage" class="game-message"></div>
+          <div class="game-wrong" id="gameWrong">
+            <span>Fout: </span><span id="wrongLetters"></span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <main class="main">
+      <!-- Header -->
+      <header class="chat-header">
+        <button class="btn-icon" id="sidebarToggle" title="Zijbalk">☰</button>
+        <div class="model-select-wrap">
+          <label for="modelSelect">Model:</label>
+          <select id="modelSelect">
+            <option value="llama3">llama3</option>
+            <option value="mistral">mistral</option>
+            <option value="gemma">gemma</option>
+            <option value="codellama">codellama</option>
+            <option value="phi3">phi3</option>
+          </select>
+          <button class="btn btn-sm" id="fetchModelsBtn">Modellen laden</button>
+        </div>
+        <div class="server-wrap">
+          <label for="serverUrl">Server:</label>
+          <input type="text" id="serverUrl" value="http://localhost:11434" placeholder="http://localhost:11434" />
+        </div>
+      </header>
+
+      <!-- Messages -->
+      <div class="messages" id="messages">
+        <div class="welcome">
+          <div class="welcome-icon">🤖</div>
+          <h2>Hallo! Ik ben je Ollama assistent.</h2>
+          <p>Stel een vraag, upload een bestand of speel een spel in het zijpaneel.</p>
+        </div>
+      </div>
+
+      <!-- File Preview -->
+      <div class="file-preview" id="filePreview" style="display:none;">
+        <div id="fileList"></div>
+        <button class="btn-icon close-files" id="clearFiles" title="Bestanden verwijderen">✕</button>
+      </div>
+
+      <!-- Input Area -->
+      <div class="input-area">
+        <button class="btn-icon attach-btn" id="attachBtn" title="Bestand toevoegen">📎</button>
+        <input type="file" id="fileInput" multiple accept=".txt,.md,.pdf,.py,.js,.ts,.html,.css,.json,.csv" style="display:none;" />
+        <textarea
+          id="userInput"
+          placeholder="Typ je bericht... (Shift+Enter voor nieuwe regel)"
+          rows="1"
+        ></textarea>
+        <button class="btn btn-primary" id="sendBtn">Verstuur</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
